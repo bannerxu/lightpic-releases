@@ -1,1 +1,83 @@
-# lightpic-releases
+<p align="center">
+  <img src="assets/lightpic.png" width="76" height="76" alt="">
+</p>
+<h1 align="center">LightPic</h1>
+<p align="center">
+  <strong>先看画质，再批量压缩。</strong><br>
+  在 macOS、Windows 和 Linux 上压缩图片、转换格式、调整尺寸。图片在本机处理，无需上传。
+</p>
+<p align="center">
+  <a href="https://github.com/bannerxu/lightpic-releases/releases/latest"><strong>下载最新正式版</strong></a> ·
+  <a href="#快速上手">快速上手</a> ·
+  <a href="https://github.com/bannerxu/lightpic-releases/releases">历史版本</a>
+</p>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/compare-dark.webp">
+  <img src="assets/compare.webp" alt="LightPic 滑动对比窗口：拖动分隔线，对照湖畔日落的原图和压缩结果">
+</picture>
+
+<p align="center">
+  <em>「湖畔日落」单图示例：2160 × 1000 像素不变，JPEG 从 661.0 KB 压到 225.6 KB，节省 65.9%。实际效果因图片而异。</em>
+</p>
+
+## 下载与安装
+
+| 系统 | [v0.6.0 正式版](https://github.com/bannerxu/lightpic-releases/releases/tag/v0.6.0) | 安装方式 |
+| --- | --- | --- |
+| macOS · Apple 芯片 | [下载 DMG](https://github.com/bannerxu/lightpic-releases/releases/download/v0.6.0/LightPic_0.6.0_aarch64.dmg) | 打开磁盘映像，将 LightPic 拖入「应用程序」 |
+| Windows · x64 | [下载 EXE](https://github.com/bannerxu/lightpic-releases/releases/download/v0.6.0/LightPic_0.6.0_x64-setup.exe) | 双击安装包，按向导完成安装 |
+| Ubuntu · amd64 | [下载 DEB](https://github.com/bannerxu/lightpic-releases/releases/download/v0.6.0/LightPic_0.6.0_amd64.deb) | 在下载目录运行 `sudo apt install ./LightPic_0.6.0_amd64.deb` |
+
+macOS 版尚未通过 Apple 公证，首次打开时系统可能拦截。可用 [SHA-256 校验清单](https://github.com/bannerxu/lightpic-releases/releases/download/v0.6.0/SHA256SUMS.txt) 核对下载文件。
+
+## 快速上手
+
+1. **添加图片。** 拖入一张图片或整个文件夹。刚截完图？按 `⌘ V`（Windows / Linux 用 `Ctrl + V`）直接粘贴。
+2. **先试压一张。** 初次使用默认开启「智能模式」。点击缩略图，等完整试压结束，再拖动分隔线，或切换到「并排」同步缩放。试压不会在输出目录生成文件。
+3. **批量导出。** 在底栏确认保存位置，点击「开始压缩」。只想处理其中几张？勾选后点击「导出选中」即可。结果另存，不覆盖原图。
+
+![LightPic 批量工作台：8 张图片的原始大小、导出大小和节省比例，右侧为智能模式设置](assets/batch.webp)
+
+在队列里可以搜索文件名、筛选状态、按文件大小或节省率排序。处理到一半可以暂停、继续。完成后打开「批次详情」，查看节省了多少空间，或按原因重试未导出的图片。
+
+## 按用途选择设置
+
+打开底栏的「更多设置」，就能调整压缩模式、输出格式和尺寸。常用组合可以保存为预设，下次直接套用。
+
+| 想做什么 | 怎么设置 |
+| --- | --- |
+| 一起压缩照片和截图 | 用「智能模式」。它会根据画面内容调整 JPEG 和 WebP 的编码方式，尽量保留截图中彩色文字和细线的边缘。PNG 不做有损降色。 |
+| 手动控制画质和体积 | 选「均衡」拖动质量滑块，或选「极致」尝试进一步减小文件。需要无损编码时选「无损」，原格式 JPEG 会跳过。 |
+| 把报名照压到 200 KB 以内 | 选「指定大小」→ `200 KB`。默认保留分辨率；如果允许缩图，可勾选「必要时等比缩小图片」。仍然超限的文件不会写入。 |
+| 把手机照片转成网页配图 | 将 HEIC 照片转成 JPEG 或 WebP，在「尺寸与元数据」里把最长边设为 `1600 px`，批量等比缩小。 |
+| 把透明图标放到白底上 | 选择「转为 JPEG」→「JPEG 透明区域」→「填充白色」。也能自定义底色。想保留透明度，改用 PNG 或 WebP。 |
+| 分享照片前清理位置信息 | 在「EXIF 信息」里选「保留 EXIF，移除 GPS」。该选项只过滤标准 GPS 标签，敏感照片建议选「移除全部 EXIF」。 |
+| 整理多层文件夹 | 勾选「保留导入文件夹结构」，在偏好设置里用 `{date}_{index}_{name}` 等模板统一命名。同名文件默认自动编号。 |
+
+## 常见问题
+
+<details>
+<summary><strong>支持哪些图片格式？</strong></summary>
+
+静态图片支持 JPEG、PNG、WebP、HEIC / HEIF、AVIF，可保留原格式或转为 JPEG、PNG、WebP、HEIC、AVIF。HEIC / HEIF 和 AVIF 按 8 位 sRGB 处理，不保留 HDR 信息。
+
+GIF 可以优化动画，保留原格式和尺寸。暂不支持 APNG 和动态 WebP。
+
+</details>
+
+<details>
+<summary><strong>导出的图片保存在哪里？</strong></summary>
+
+单独导入图片后，压缩结果默认保存到原图旁的 `LightPic-output` 文件夹。粘贴的图片默认保存到系统「图片」目录下的 `LightPic-output`。可以在底栏更改保存位置，也可以在「更多设置」里点击「定位结果」。
+
+只想把图片贴到聊天窗口或文档里？完成试压或导出后，点击「复制结果」即可。复制的是图片像素，动图只复制首帧。
+
+</details>
+
+<details>
+<summary><strong>为什么有些图片显示「未导出」？</strong></summary>
+
+保留原格式且未调整尺寸或元数据时，如果压缩后没有变小，LightPic 会跳过这张图。指定大小后仍超限、透明图转 JPEG 时未选择底色，也可能被跳过。查看文件行的提示，调整设置后即可重试。
+
+</details>
