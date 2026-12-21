@@ -23,13 +23,30 @@
 
 ## 下载与安装
 
-| 系统 | [v0.6.0 正式版](https://github.com/bannerxu/lightpic-releases/releases/tag/v0.6.0) | 安装方式 |
-| --- | --- | --- |
-| macOS · Apple 芯片 | [下载 DMG](https://github.com/bannerxu/lightpic-releases/releases/download/v0.6.0/LightPic_0.6.0_aarch64.dmg) | 打开磁盘映像，将 LightPic 拖入「应用程序」 |
-| Windows · x64 | [下载 EXE](https://github.com/bannerxu/lightpic-releases/releases/download/v0.6.0/LightPic_0.6.0_x64-setup.exe) | 双击安装包，按向导完成安装 |
-| Ubuntu · amd64 | [下载 DEB](https://github.com/bannerxu/lightpic-releases/releases/download/v0.6.0/LightPic_0.6.0_amd64.deb) | 在下载目录运行 `sudo apt install ./LightPic_0.6.0_amd64.deb` |
+### Homebrew 安装（macOS · Apple 芯片）
 
-macOS 版尚未通过 Apple 公证，首次打开时系统可能拦截。可用 [SHA-256 校验清单](https://github.com/bannerxu/lightpic-releases/releases/download/v0.6.0/SHA256SUMS.txt) 核对下载文件。
+首次安装时，添加 LightPic 的公开下载仓库作为软件源，再安装应用：
+
+```sh
+brew tap bannerxu/lightpic https://github.com/bannerxu/lightpic-releases.git
+brew install --cask bannerxu/lightpic/lightpic
+```
+
+以后运行 `brew update && brew upgrade --cask lightpic` 更新，运行 `brew uninstall --cask lightpic` 卸载。
+
+如果之前通过 DMG 手动安装，请先退出 LightPic，将「应用程序」中的 `LightPic.app` 移到废纸篓，再运行安装命令。不需要删除偏好设置。已通过 Homebrew 安装的用户直接升级即可。
+
+### 手动安装
+
+打开[最新正式版下载页](https://github.com/bannerxu/lightpic-releases/releases/latest)，在 **Assets** 中选择对应的文件。下表中的 `<版本>` 代表实际版本号。
+
+| 系统 | 安装包 | 安装方式 |
+| --- | --- | --- |
+| macOS · Apple 芯片 | `LightPic_<版本>_aarch64.dmg` | 打开磁盘映像，将 LightPic 拖入「应用程序」 |
+| Windows · x64 | `LightPic_<版本>_x64-setup.exe` | 双击安装包，按向导完成安装 |
+| Ubuntu · amd64 | `LightPic_<版本>_amd64.deb` | 在下载目录运行 `sudo apt install ./LightPic_<版本>_amd64.deb`，请替换版本号 |
+
+可使用同一版本的 `SHA256SUMS.txt` 核对手动下载的文件。Homebrew 会自动校验 DMG 的 SHA-256。两种方式使用同一份 macOS 安装包，尚未通过 Apple 公证，首次打开时系统可能拦截。
 
 ## 快速上手
 

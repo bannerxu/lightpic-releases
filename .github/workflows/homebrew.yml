@@ -1,0 +1,32 @@
+name: Homebrew Cask
+on:
+  release:
+    types: [published, released]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: lightpic-cask
+
+jobs:
+  update:
+    if: github.event_name == 'workflow_dispatch' || !github.event.release.prerelease
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - name: 核对最新正式版 DMG 并同步 Cask
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/releases/latest" | python3 .github/scripts/update-cask.py
+          ruby -c Casks/lightpic.rb
+          if git diff --quiet -- Casks/lightpic.rb; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- Casks/lightpic.rb
+          git commit -m 'chore: 同步 LightPic 最新正式版 Homebrew 安装信息'
+          git push origin HEAD:main
