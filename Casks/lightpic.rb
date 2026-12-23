@@ -1,6 +1,6 @@
 cask "lightpic" do
-  version "0.6.2"
-  sha256 "56120b882468c0ae51157f2348d53c950952686350125dd56a73f606773c5f03"
+  version "1.0.0"
+  sha256 "2a95198395c7752620a31b6284b6d24cc20c70159e9331a179f4b97606203846"
 
   url "https://github.com/bannerxu/lightpic-releases/releases/download/v#{version}/LightPic_#{version}_aarch64.dmg"
   name "LightPic"
