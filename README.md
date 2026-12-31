@@ -8,18 +8,22 @@
 </p>
 <p align="center">
   <a href="https://github.com/bannerxu/lightpic-releases/releases/latest"><strong>下载最新正式版</strong></a> ·
+  <a href="https://lightpic.vercel.app/">产品官网</a> ·
   <a href="#快速上手">快速上手</a> ·
   <a href="https://github.com/bannerxu/lightpic-releases/releases">历史版本</a>
 </p>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/compare-dark.webp">
-  <img src="assets/compare.webp" alt="LightPic 滑动对比窗口：拖动分隔线，对照湖畔日落的原图和压缩结果">
-</picture>
+![LightPic 1.2.0 白灰工作台：按图片显示压缩结果和跳过原因](assets/queue.webp)
 
-<p align="center">
-  <em>「湖畔日落」单图示例：2160 × 1000 像素不变，JPEG 从 661.0 KB 压到 225.6 KB，节省 65.9%。实际效果因图片而异。</em>
-</p>
+[到官网滑动对比压缩前后的画质](https://lightpic.vercel.app/#preview) · [Mac 图文安装指南](https://lightpic.vercel.app/mac-install/index.html)
+
+## 1.2.0 更新
+
+- 智能模式区分照片、图文混合、截图、渐变和透明图形，完整试压展示分类、置信度和实际编码策略。
+- 工作台转格式后体积变大时默认跳过，显示原因与增幅，可单次选择「仍导出」。
+- 支持单图参数、成品文件复制与拖出，App、独立 CLI、MCP 共用 JSON 配方。
+- 文件夹监听支持绑定预设，多恢复点可分别续跑；静态 JPEG 输入上限为 8000 万像素，其余格式和输出仍有独立限制。
+- 更新白灰界面、图片对比体验与安装指南，macOS 继续使用临时签名，未经 Apple 公证。
 
 ## 下载与安装
 
@@ -54,8 +58,6 @@ brew install --cask bannerxu/lightpic/lightpic
 2. **先试压一张。** 初次使用默认开启「智能模式」。点击缩略图，等完整试压结束，再拖动分隔线，或切换到「并排」同步缩放。试压不会在输出目录生成文件。
 3. **批量导出。** 在底栏确认保存位置，点击「开始压缩」。只想处理其中几张？勾选后点击「导出选中」即可。结果另存，不覆盖原图。
 
-![LightPic 批量工作台：8 张图片的原始大小、导出大小和节省比例，右侧为智能模式设置](assets/batch.webp)
-
 在队列里可以搜索文件名、筛选状态、按文件大小或节省率排序。处理到一半可以暂停、继续。完成后打开「批次详情」，查看节省了多少空间，或按原因重试未导出的图片。
 
 ## 按用途选择设置
@@ -79,7 +81,7 @@ brew install --cask bannerxu/lightpic/lightpic
 
 静态图片支持 JPEG、PNG、WebP、HEIC / HEIF、AVIF，可保留原格式或转为 JPEG、PNG、WebP、HEIC、AVIF。HEIC / HEIF 和 AVIF 按 8 位 sRGB 处理，不保留 HDR 信息。
 
-GIF 可以优化动画，保留原格式和尺寸。暂不支持 APNG 和动态 WebP。
+GIF 可优化、缩放或转换为动态 WebP；动态 WebP 可压缩和缩放，APNG 可无损优化、缩放或转为动态 WebP。动图最多 2000 帧、累计 2.56 亿像素。
 
 </details>
 
@@ -95,6 +97,6 @@ GIF 可以优化动画，保留原格式和尺寸。暂不支持 APNG 和动态 
 <details>
 <summary><strong>为什么有些图片显示「未导出」？</strong></summary>
 
-保留原格式且未调整尺寸或元数据时，如果压缩后没有变小，LightPic 会跳过这张图。指定大小后仍超限、透明图转 JPEG 时未选择底色，也可能被跳过。查看文件行的提示，调整设置后即可重试。
+保留原格式且未调整尺寸或元数据时，如果压缩后没有变小，LightPic 会跳过这张图。工作台转格式后体积变大时也会默认跳过，可查看原因和增幅，再决定是否单次「仍导出」。指定大小后仍超限、透明图转 JPEG 时未选择底色，需要按文件行的提示调整设置。
 
 </details>

@@ -5,7 +5,7 @@ cask "lightpic" do
   url "https://github.com/bannerxu/lightpic-releases/releases/download/v#{version}/LightPic_#{version}_aarch64.dmg"
   name "LightPic"
   desc "Batch image compressor, converter and resizer with before-and-after previews"
-  homepage "https://github.com/bannerxu/lightpic-releases/"
+  homepage "https://lightpic.vercel.app/"
 
   depends_on arch: :arm64
 
